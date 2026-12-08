@@ -75,7 +75,7 @@ jobs:
         run: uv run --group build python scripts/build_binary.py --target "${{ matrix.target }}" --archive
 
       - name: Upload standalone binary archive
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: binary-${{ matrix.target }}
           path: dist/${{ matrix.archive }}
