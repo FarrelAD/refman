@@ -29,25 +29,37 @@ Academic repositories often accumulate hundreds of megabytes of PDF papers. Trac
 
 ## Installation
 
-### Recommended: Install globally with [`uv`](https://docs.astral.sh/uv/)
+### Standalone Binary (No Python, `uv`, or `git` required)
+
+Prebuilt standalone executables are published on [GitHub Releases](https://github.com/FarrelAD/refman/releases) for Windows (`x86_64`), macOS (`arm64` & `x86_64`), and Linux (`x86_64`), verified against `SHA256SUMS.txt`.
+
+**Windows (PowerShell):**
+
+```powershell
+irm https://github.com/FarrelAD/refman/releases/latest/download/install.ps1 | iex
+```
+
+**macOS & Linux:**
 
 ```bash
-# Latest release tag
+curl -LsSf https://github.com/FarrelAD/refman/releases/latest/download/install.sh | sh
+```
+
+You can also download the `.zip` / `.tar.gz` archive directly from [GitHub Releases](https://github.com/FarrelAD/refman/releases) and place `refman` (`refman.exe`) on your `PATH`.
+
+> **Note:** Standalone binaries are currently unsigned. On Windows SmartScreen, choose *More info -> Run anyway*; on macOS Gatekeeper, run `xattr -d com.apple.quarantine "$(which refman)"` if prompted.
+
+### Python / Developer Install (`uv` or `pip`)
+
+```bash
+# Install globally with uv (latest release tag or main branch)
 uv tool install git+https://github.com/FarrelAD/refman@v0.1.0
-
-# Or latest main branch
 uv tool install git+https://github.com/FarrelAD/refman
-```
 
-### Or run without installing (`uvx`)
-
-```bash
+# Or run without installing (uvx)
 uvx --from git+https://github.com/FarrelAD/refman refman --help
-```
 
-### Or install with `pip`
-
-```bash
+# Or install with pip
 pip install git+https://github.com/FarrelAD/refman
 ```
 
