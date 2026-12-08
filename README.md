@@ -1,5 +1,7 @@
 # `refman`
 
+<img src="assets/refman-mascot.png" alt="Refman mascot: a friendly snake holding a research paper" width="220">
+
 [![CI](https://github.com/FarrelAD/refman/actions/workflows/ci.yml/badge.svg)](https://github.com/FarrelAD/refman/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/FarrelAD/refman)](https://github.com/FarrelAD/refman/releases)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
