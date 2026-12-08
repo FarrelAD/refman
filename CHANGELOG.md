@@ -4,6 +4,14 @@ All notable changes to `refman` are documented in this file.
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.2.0] - 2026-12-08
+
+### Added
+- **Standalone Python-Free Binaries**: Automated PyInstaller `--onefile` release builds for Windows (`x86_64`), Linux (`x86_64`), macOS Apple Silicon (`arm64`), and macOS Intel (`x86_64`), with end-to-end binary smoke testing and `SHA256SUMS.txt` verification.
+- **One-Line Installers**: Added `scripts/install.ps1` (Windows PowerShell) and `scripts/install.sh` (macOS & Linux) attached to GitHub Releases for zero-prerequisite installation.
+- **Module Entrypoint & PEP 561 Marker**: Added `src/refman/__main__.py` (`python -m refman`) and `src/refman/py.typed`.
+- **Code Quality Toolchain**: Added strict `mypy` type checking, expanded `ruff` lint rules (`SIM`, `PT`, `RUF`, `S`) and format enforcement, `pytest-cov` branch/statement coverage reporting (70% minimum), `pip-audit` dependency vulnerability scanning in CI, and `.pre-commit-config.yaml` hooks.
+
 ## [0.1.0] - 2026-12-08
 
 ### Added

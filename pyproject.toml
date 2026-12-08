@@ -1,6 +1,6 @@
 [project]
 name = "refman"
-version = "0.1.0"
+version = "0.2.0"
 description = "Package-manager-style lockfile and installer for git-ignored academic PDF references"
 readme = "README.md"
 license = { text = "MIT" }
