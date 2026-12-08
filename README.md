@@ -1,5 +1,9 @@
 # `refman`
 
+[![CI](https://github.com/FarrelAD/refman/actions/workflows/ci.yml/badge.svg)](https://github.com/FarrelAD/refman/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/FarrelAD/refman)](https://github.com/FarrelAD/refman/releases)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
 > **`npm install` / `uv sync` for academic PDFs** — keep your thesis or research Git repository lightweight while making your offline reference library 100% reproducible across machines.
 
 Academic repositories often accumulate hundreds of megabytes of PDF papers. Tracking raw PDFs in Git bloats clones and risks copyright issues, while git-ignoring them means losing your offline library whenever you switch computers.
@@ -26,6 +30,10 @@ Academic repositories often accumulate hundreds of megabytes of PDF papers. Trac
 ### Recommended: Install globally with [`uv`](https://docs.astral.sh/uv/)
 
 ```bash
+# Latest release tag
+uv tool install git+https://github.com/FarrelAD/refman@v0.1.0
+
+# Or latest main branch
 uv tool install git+https://github.com/FarrelAD/refman
 ```
 
