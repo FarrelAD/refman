@@ -52,7 +52,7 @@ jobs:
           - os: windows-latest
             target: x86_64-pc-windows-msvc
             archive: refman-x86_64-pc-windows-msvc.zip
-          - os: macos-14
+          - os: macos-latest
             target: aarch64-apple-darwin
             archive: refman-aarch64-apple-darwin.tar.gz
           - os: macos-15-intel
