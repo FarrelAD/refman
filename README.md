@@ -1,0 +1,161 @@
+# `refman`
+
+> **`npm install` / `uv sync` for academic PDFs** — keep your thesis or research Git repository lightweight while making your offline reference library 100% reproducible across machines.
+
+Academic repositories often accumulate hundreds of megabytes of PDF papers. Tracking raw PDFs in Git bloats clones and risks copyright issues, while git-ignoring them means losing your offline library whenever you switch computers.
+
+**`refman`** solves this using a software package-manager workflow:
+- **`refman.toml`** declares where your BibTeX file(s), optional reading notes, and PDF folder live.
+- **`references.lock.json`** (tracked in Git) pins each paper's `citekey`, `filename`, `sha256` hash, `doi`, and resolved download URLs.
+- **`refman install`** restores missing PDFs on any new machine via legal Open Access APIs (**Unpaywall**, **OpenAlex**, **Europe PMC**, and OJS `citation_pdf_url` metadata), an optional **private mirror** (`rclone` or a local synced OneDrive/Google Drive folder) for paywalled articles, or a clean manual download checklist.
+
+---
+
+## Features
+
+- **BibTeX-First, Zero-Boilerplate**: Works out of the box with a single `references.bib` (supports multiple `.bib` files, Zotero/JabRef `file = {...}` fields, and configurable filename templates).
+- **Optional Notes & Catalog Integration**: Automatically discovers papers and detects bibliography drift across Markdown reading notes (both Obsidian YAML frontmatter and `- **Key**: Value` metadata) and Markdown reference catalogs.
+- **Legal Open Access Resolution**: Queries Unpaywall, OpenAlex, Europe PMC, and OJS HTML `citation_pdf_url` metadata, validating `%PDF-` magic bytes so HTML paywall or challenge pages are never saved as corrupted PDFs.
+- **Optional Private Mirror (`push` / `install`)**: Content-addressed (`blobs/<sha256>.pdf`) backup and restore via any local synced cloud folder (OneDrive, Google Drive Desktop, NAS) or any [`rclone`](https://rclone.org/) remote (Google Drive, OneDrive, Cloudflare R2, S3, WebDAV).
+- **Workspace Health (`refman status`)**: Detects missing PDFs, hash mismatches, untracked local files, and drift between BibTeX entries and reading notes.
+
+---
+
+## Installation
+
+### Recommended: Install globally with [`uv`](https://docs.astral.sh/uv/)
+
+```bash
+uv tool install git+https://github.com/FarrelAD/refman
+```
+
+### Or run without installing (`uvx`)
+
+```bash
+uvx --from git+https://github.com/FarrelAD/refman refman --help
+```
+
+### Or install with `pip`
+
+```bash
+pip install git+https://github.com/FarrelAD/refman
+```
+
+---
+
+## Quickstart
+
+```bash
+# 1. Initialize refman.toml in your thesis or research repository
+refman init
+
+# 2. Generate references.lock.json and resolve legal Open Access PDF URLs
+refman lock --resolve
+
+# 3. Check workspace status (installed / modified / missing / drift warnings)
+refman status
+
+# 4. On a fresh clone on another computer, restore all verified PDFs
+refman install
+```
+
+---
+
+## Configuration (`refman.toml`)
+
+`refman init` scaffolds a `refman.toml` tailored to your repository (or you can create it manually):
+
+```toml
+[project]
+references_dir = "references"
+lockfile = "references.lock.json"
+filename_template = "{citekey}.pdf"
+
+[sources]
+bibtex = ["references.bib"]
+# Optional: Markdown search protocol / reference catalog table
+# catalog = "research/01-search-protocol.md"
+# Optional: Reading notes directory (supports YAML frontmatter or `- **Key**: Value`)
+# notes_dir = "research/notes"
+```
+
+If `refman.toml` is omitted, `refman` automatically detects common layouts (`references.bib`, `document/references.bib`, `bibliography.bib`, `references/`, `papers/`).
+
+---
+
+## Optional Private Mirror (Paywalled & Non-DOI PDFs)
+
+For paywalled papers (e.g., Elsevier, Springer, IEEE, Wiley) or local non-DOI PDFs, create a **git-ignored** `.refman.local.toml` at your repository root (or set `REFMAN_MIRROR` / `REFMAN_EMAIL` environment variables):
+
+```toml
+email = "you@example.com"
+
+# Option A: Local synced cloud folder (OneDrive / Google Drive Desktop / NAS)
+mirror = "C:/Users/You/OneDrive/Thesis-References"
+
+# Option B: Any rclone remote (Google Drive, OneDrive, S3, Cloudflare R2, WebDAV)
+# mirror = "gdrive:Thesis-References"
+```
+
+Back up your local PDFs to your private mirror:
+
+```bash
+# Upload only papers that have no OA/direct URL (saves cloud storage)
+refman push --only-paywalled
+
+# Or upload all verified papers for exact SHA-256 restoration
+refman push
+```
+
+Then on any new machine with `.refman.local.toml` or `REFMAN_MIRROR` configured:
+
+```bash
+refman install
+```
+
+---
+
+## Manual Direct URL Override
+
+For papers without a DOI (e.g., local proceedings or open web PDFs):
+
+```bash
+refman set-url mycitekey2026 "https://example.org/path/to/paper.pdf"
+```
+
+---
+
+## Commands Reference
+
+| Command | Description |
+| --- | --- |
+| `refman init [--force]` | Detect workspace layout and generate `refman.toml` |
+| `refman lock [--resolve] [--all]` | Hash local PDFs, resolve optional OA URLs, and write `references.lock.json` |
+| `refman install [--all] [--only KEY] [--mirror TARGET] [--dry-run]` | Restore missing files into `references_dir` |
+| `refman status [--all]` | Show install status, hash verification, untracked files, and BibTeX/notes drift |
+| `refman push [--only-paywalled] [--all] [--mirror TARGET]` | Back up local PDFs to your private mirror |
+| `refman set-url <citekey> <url>` | Pin a manual `direct_url` in `references.lock.json` |
+
+---
+
+## Academic Integrity & Compliance
+
+`refman` **only** downloads from legal Open Access endpoints (Unpaywall, OpenAlex, Europe PMC, and publisher-provided `citation_pdf_url` metadata) or your own private mirror. It never bypasses paywalls, authentication walls, or anti-bot/CAPTCHA challenges.
+
+---
+
+## Development
+
+```bash
+git clone https://github.com/FarrelAD/refman
+cd refman
+uv sync --dev
+uv run ruff check .
+uv run pytest -v
+```
+
+---
+
+## License
+
+MIT License — see [LICENSE](LICENSE).
