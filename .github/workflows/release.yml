@@ -20,10 +20,12 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Verify lint and tests
+      - name: Verify lint, types, and tests
         run: |
           uv sync --frozen --dev
           uv run ruff check .
+          uv run ruff format --check .
+          uv run mypy src tests
           uv run pytest -v
 
       - name: Build wheel and sdist

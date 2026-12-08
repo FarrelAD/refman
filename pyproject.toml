@@ -38,7 +38,11 @@ refman = "refman.cli:app"
 
 [dependency-groups]
 dev = [
+    "mypy>=1.14.0",
+    "pip-audit>=2.7.0",
+    "pre-commit>=4.0.0",
     "pytest>=8.0.0",
+    "pytest-cov>=6.0.0",
     "respx>=0.21.0",
     "ruff>=0.8.0",
 ]
@@ -52,10 +56,34 @@ packages = ["src/refman"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+addopts = ["--cov=refman", "--cov-report=term-missing"]
+
+[tool.coverage.run]
+branch = true
+source = ["refman"]
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = false
+fail_under = 70
 
 [tool.ruff]
 line-length = 100
 target-version = "py311"
 
 [tool.ruff.lint]
-select = ["E", "F", "I", "UP", "B"]
+select = ["E", "F", "I", "UP", "B", "SIM", "PT", "RUF", "S"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S101"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+warn_unreachable = true
+pretty = true
+
+[[tool.mypy.overrides]]
+module = "tests.*"
+disallow_untyped_defs = false
+disallow_incomplete_defs = false

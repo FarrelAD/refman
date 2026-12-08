@@ -2,6 +2,8 @@
 
 from pathlib import Path
 
+import pytest
+
 from refman.config import RepoPaths, load_config, render_manifest_toml
 
 
@@ -41,7 +43,7 @@ notes_dir = "notes"
     assert paths.notes_dir == (tmp_path / "notes").resolve()
 
 
-def test_local_config_and_env_override(tmp_path: Path, monkeypatch) -> None:
+def test_local_config_and_env_override(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     (tmp_path / ".refman.local.toml").write_text(
         'email = "alice@example.edu"\nmirror = "gdrive:Refs"\n',
         encoding="utf-8",

@@ -51,7 +51,7 @@ def push_to_mirror(entry: LockEntry, src_path: Path, mirror: str) -> MirrorResul
         if not rclone:
             return MirrorResult(False, "rclone not found on PATH")
         dest_remote = _rclone_join(mirror, relpath)
-        proc = subprocess.run(
+        proc = subprocess.run(  # noqa: S603
             [rclone, "copyto", str(src_path), dest_remote],
             capture_output=True,
             text=True,
@@ -84,7 +84,7 @@ def fetch_from_mirror(entry: LockEntry, dest_path: Path, mirror: str) -> MirrorR
             return MirrorResult(False, "rclone not found on PATH")
         for relpath in candidates:
             src_remote = _rclone_join(mirror, relpath)
-            proc = subprocess.run(
+            proc = subprocess.run(  # noqa: S603
                 [rclone, "copyto", src_remote, str(part_path)],
                 capture_output=True,
                 text=True,

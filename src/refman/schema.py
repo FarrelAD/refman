@@ -7,7 +7,7 @@ import json
 from dataclasses import dataclass, field
 from datetime import UTC, datetime
 from pathlib import Path
-from typing import Literal
+from typing import Any, Literal
 
 ScopeType = Literal["verified", "excluded", "grey"]
 SCHEMA_VERSION = 1
@@ -27,7 +27,7 @@ class SourceInfo:
         }
 
     @classmethod
-    def from_dict(cls, data: dict | None) -> SourceInfo:
+    def from_dict(cls, data: dict[str, Any] | None) -> SourceInfo:
         if not data:
             return cls()
         return cls(
@@ -50,7 +50,7 @@ class LockEntry:
     size_bytes: int | None = None
     sources: SourceInfo = field(default_factory=SourceInfo)
 
-    def to_dict(self) -> dict:
+    def to_dict(self) -> dict[str, Any]:
         return {
             "citekey": self.citekey,
             "scope": self.scope,
@@ -65,10 +65,14 @@ class LockEntry:
         }
 
     @classmethod
-    def from_dict(cls, data: dict) -> LockEntry:
+    def from_dict(cls, data: dict[str, Any]) -> LockEntry:
+        raw_scope = data.get("scope", "verified")
+        scope: ScopeType = (
+            raw_scope if raw_scope in ("verified", "excluded", "grey") else "verified"
+        )
         return cls(
             citekey=data["citekey"],
-            scope=data.get("scope", "verified"),
+            scope=scope,
             tier=data.get("tier"),
             title=data.get("title", ""),
             year=data.get("year"),
@@ -84,13 +88,11 @@ class LockEntry:
 class Lockfile:
     schema_version: int = SCHEMA_VERSION
     generated_at: str = field(
-        default_factory=lambda: datetime.now(UTC)
-        .astimezone()
-        .isoformat(timespec="seconds")
+        default_factory=lambda: datetime.now(UTC).astimezone().isoformat(timespec="seconds")
     )
     entries: list[LockEntry] = field(default_factory=list)
 
-    def to_dict(self) -> dict:
+    def to_dict(self) -> dict[str, Any]:
         return {
             "schema_version": self.schema_version,
             "generated_at": self.generated_at,
@@ -98,7 +100,7 @@ class Lockfile:
         }
 
     @classmethod
-    def from_dict(cls, data: dict) -> Lockfile:
+    def from_dict(cls, data: dict[str, Any]) -> Lockfile:
         return cls(
             schema_version=data.get("schema_version", SCHEMA_VERSION),
             generated_at=data.get("generated_at", ""),

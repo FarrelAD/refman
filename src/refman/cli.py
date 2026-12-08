@@ -257,9 +257,7 @@ def lock(
             continue
         bib = bib_entries.get(citekey)
         prev = existing_by_key.get(citekey)
-        filename = note.filename or (
-            _resolve_bibtex_filename(bib, prev, paths) if bib else None
-        )
+        filename = note.filename or (_resolve_bibtex_filename(bib, prev, paths) if bib else None)
         if not filename:
             console.print(
                 f"[yellow]Warning:[/yellow] Note `{note.note_path.name}` has no PDF filename "
@@ -270,9 +268,7 @@ def lock(
         doi = (bib.doi if bib and bib.doi else None) or note.doi or (prev.doi if prev else None)
         title = (bib.title if bib and bib.title else None) or note.title or Path(filename).stem
         year = (
-            (bib.year if bib and bib.year else None)
-            or note.year
-            or (prev.year if prev else None)
+            (bib.year if bib and bib.year else None) or note.year or (prev.year if prev else None)
         )
 
         local_file = paths.references_dir / filename
@@ -336,9 +332,7 @@ def lock(
         direct_url = (prev.sources.direct_url if prev else None) or bib.url
         oa_url = prev.sources.oa_url if prev else None
         landing_url = (
-            f"https://doi.org/{doi}"
-            if doi
-            else (prev.sources.landing_url if prev else None)
+            f"https://doi.org/{doi}" if doi else (prev.sources.landing_url if prev else None)
         )
 
         new_entries.append(
@@ -517,8 +511,7 @@ def status(
         if bib_missing_notes:
             console.print(
                 f"[yellow]BibTeX entries missing a reading note "
-                f"({len(bib_missing_notes)}):[/yellow] "
-                + ", ".join(bib_missing_notes)
+                f"({len(bib_missing_notes)}):[/yellow] " + ", ".join(bib_missing_notes)
             )
 
 

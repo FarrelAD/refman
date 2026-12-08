@@ -31,7 +31,9 @@ def test_resolve_unpaywall_hit() -> None:
     respx.get(f"https://api.unpaywall.org/v2/{doi}").mock(
         return_value=httpx.Response(
             200,
-            json={"best_oa_location": {"url_for_pdf": "https://www.mdpi.com/2077-0472/12/6/866/pdf"}},
+            json={
+                "best_oa_location": {"url_for_pdf": "https://www.mdpi.com/2077-0472/12/6/866/pdf"}
+            },
         )
     )
     with httpx.Client() as client:
