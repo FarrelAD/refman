@@ -1,0 +1,8 @@
+[project]
+references_dir = "references"
+lockfile = "references.lock.json"
+filename_template = "{citekey}.pdf"
+
+[sources]
+bibtex = ["references.bib"]
+notes_dir = "research/notes"

@@ -17,6 +17,51 @@ Academic repositories often accumulate hundreds of megabytes of PDF papers. Trac
 
 ---
 
+## How It Works & Preview
+
+```mermaid
+flowchart LR
+    A["references.bib + notes/*.md"] --> B["refman lock --resolve"]
+    B --> C["references.lock.json (Git)"]
+    C --> D["refman install (New Machine)"]
+    D --> E["Legal OA APIs / Private Mirror"]
+    E --> F["references/*.pdf (git-ignored)"]
+```
+
+Generated from the included generic demo workspace ([`examples/demo/`](examples/demo/)):
+
+![refman status and install --dry-run terminal output on examples/demo](assets/screenshots/refman-status.png)
+
+<details>
+<summary>Copy-pasteable terminal output (<code>examples/demo</code>)</summary>
+
+```text
+$ refman status --root examples/demo
+                   Reference Workspace Status
+┌─────────────────────────┬──────────┬────────┬─────────┬──────┐
+│ CiteKey                 │ Scope    │ Source │ Status  │ Size │
+├─────────────────────────┼──────────┼────────┼─────────┼──────┤
+│ kim2025edgecache        │ verified │ doi    │ MISSING │    - │
+│ kleppmann2019localfirst │ verified │ direct │ MISSING │    - │
+│ litt2020cambria         │ verified │ manual │ MISSING │    - │
+│ shapiro2011crdt         │ verified │ doi    │ MISSING │    - │
+│ bhat2024conflictui      │ verified │ doi    │ MISSING │    - │
+└─────────────────────────┴──────────┴────────┴─────────┴──────┘
+Summary: 0 installed, 0 modified, 5 missing.
+BibTeX entries missing a reading note (1): bhat2024conflictui
+
+$ refman install --root examples/demo --dry-run
+WOULD FETCH kim2025edgecache <- doi:10.1145/3600001.3600042
+WOULD FETCH kleppmann2019localfirst <- https://www.inkandswitch.com/local-first/static/local-first.pdf
+WOULD FETCH litt2020cambria <- doi:manual
+WOULD FETCH shapiro2011crdt <- doi:10.1007/978-3-642-24550-3_29
+WOULD FETCH bhat2024conflictui <- doi:10.1145/3610002.3610019
+```
+
+</details>
+
+---
+
 ## Features
 
 - **BibTeX-First, Zero-Boilerplate**: Works out of the box with a single `references.bib` (supports multiple `.bib` files, Zotero/JabRef `file = {...}` fields, and configurable filename templates).
@@ -79,6 +124,10 @@ refman status
 
 # 4. On a fresh clone on another computer, restore all verified PDFs
 refman install
+
+# Or try it immediately on the bundled demo workspace (no downloads)
+refman status --root examples/demo
+refman install --root examples/demo --dry-run
 ```
 
 ---
@@ -163,6 +212,12 @@ refman set-url mycitekey2026 "https://example.org/path/to/paper.pdf"
 ## Academic Integrity & Compliance
 
 `refman` **only** downloads from legal Open Access endpoints (Unpaywall, OpenAlex, Europe PMC, and publisher-provided `citation_pdf_url` metadata) or your own private mirror. It never bypasses paywalls, authentication walls, or anti-bot/CAPTCHA challenges.
+
+---
+
+## Companion Tool
+
+Looking to visualize how your collected papers connect to research gaps, questions, and objectives? Check out **[`refgraph`](https://github.com/FarrelAD/refgraph)** — it automatically inherits `refman.toml`, `references.lock.json`, and your reading notes to generate an interactive offline alignment graph, paper similarity network, and orphan-reference dashboard.
 
 ---
 

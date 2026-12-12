@@ -11,8 +11,9 @@ build/
 .coverage
 htmlcov/
 
-# Local user config
+# Local user config & demo PDFs
 .refman.local.toml
+examples/demo/references/*.pdf
 
 # OS / Editors
 .DS_Store
