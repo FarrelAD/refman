@@ -1,28 +1,44 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-12T18:41:45+07:00",
+  "generated_at": "2026-12-12T18:51:01+07:00",
   "entries": [
     {
-      "citekey": "kim2025edgecache",
+      "citekey": "almeida2015delta",
       "scope": "verified",
       "tier": "core",
-      "title": "Delta-State Replication Under Intermittent Cellular Connectivity",
-      "year": 2025,
-      "doi": "10.1145/3600001.3600042",
-      "filename": "kim2025edgecache.pdf",
+      "title": "Efficient State-Based CRDTs by Delta-Mutation",
+      "year": 2015,
+      "doi": "10.1007/978-3-319-26850-7_5",
+      "filename": "almeida2015delta.pdf",
       "sha256": null,
       "size_bytes": null,
       "sources": {
         "direct_url": null,
-        "oa_url": null,
-        "landing_url": "https://doi.org/10.1145/3600001.3600042"
+        "oa_url": "https://repositorio.inesctec.pt/server/api/core/bitstreams/7e87bf63-1250-409c-a416-7a29f70718ea/content",
+        "landing_url": "https://doi.org/10.1007/978-3-319-26850-7_5"
+      }
+    },
+    {
+      "citekey": "almeida2024approaches",
+      "scope": "verified",
+      "tier": "core",
+      "title": "Approaches to Conflict-free Replicated Data Types",
+      "year": 2024,
+      "doi": "10.1145/3695249",
+      "filename": "almeida2024approaches.pdf",
+      "sha256": null,
+      "size_bytes": null,
+      "sources": {
+        "direct_url": null,
+        "oa_url": "https://arxiv.org/pdf/2310.18220",
+        "landing_url": "https://doi.org/10.1145/3695249"
       }
     },
     {
       "citekey": "kleppmann2019localfirst",
       "scope": "verified",
       "tier": "core",
-      "title": "Local-First Software: You Own Your Data, in spite of the Cloud",
+      "title": "Local-first software: you own your data, in spite of the cloud",
       "year": 2019,
       "doi": "10.1145/3359591.3359737",
       "filename": "kleppmann2019localfirst.pdf",
@@ -32,22 +48,6 @@
         "direct_url": "https://www.inkandswitch.com/local-first/static/local-first.pdf",
         "oa_url": null,
         "landing_url": "https://doi.org/10.1145/3359591.3359737"
-      }
-    },
-    {
-      "citekey": "litt2020cambria",
-      "scope": "verified",
-      "tier": "core",
-      "title": "Project Cambria: Translate Your Data with Lenses",
-      "year": 2020,
-      "doi": null,
-      "filename": "litt2020cambria.pdf",
-      "sha256": null,
-      "size_bytes": null,
-      "sources": {
-        "direct_url": null,
-        "oa_url": null,
-        "landing_url": null
       }
     },
     {
@@ -62,24 +62,24 @@
       "size_bytes": null,
       "sources": {
         "direct_url": null,
-        "oa_url": null,
+        "oa_url": "https://hal.inria.fr/hal-00932836/file/CRDTs_SSS-2011.pdf",
         "landing_url": "https://doi.org/10.1007/978-3-642-24550-3_29"
       }
     },
     {
-      "citekey": "bhat2024conflictui",
+      "citekey": "gentle2025egwalker",
       "scope": "verified",
       "tier": "bibtex",
-      "title": "Human-Centered Conflict Resolution Patterns for Asynchronous Editors",
-      "year": 2024,
-      "doi": "10.1145/3610002.3610019",
-      "filename": "bhat2024conflictui.pdf",
+      "title": "Collaborative Text Editing with Eg-walker: Better, Faster, Smaller",
+      "year": 2025,
+      "doi": "10.1145/3689031.3696076",
+      "filename": "gentle2025egwalker.pdf",
       "sha256": null,
       "size_bytes": null,
       "sources": {
         "direct_url": null,
-        "oa_url": null,
-        "landing_url": "https://doi.org/10.1145/3610002.3610019"
+        "oa_url": "https://dl.acm.org/doi/pdf/10.1145/3689031.3696076?download=true",
+        "landing_url": "https://doi.org/10.1145/3689031.3696076"
       }
     }
   ]

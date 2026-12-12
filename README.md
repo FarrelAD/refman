@@ -41,21 +41,21 @@ $ refman status --root examples/demo
 ┌─────────────────────────┬──────────┬────────┬─────────┬──────┐
 │ CiteKey                 │ Scope    │ Source │ Status  │ Size │
 ├─────────────────────────┼──────────┼────────┼─────────┼──────┤
-│ kim2025edgecache        │ verified │ doi    │ MISSING │    - │
+│ almeida2015delta        │ verified │ oa     │ MISSING │    - │
+│ almeida2024approaches   │ verified │ oa     │ MISSING │    - │
 │ kleppmann2019localfirst │ verified │ direct │ MISSING │    - │
-│ litt2020cambria         │ verified │ manual │ MISSING │    - │
-│ shapiro2011crdt         │ verified │ doi    │ MISSING │    - │
-│ bhat2024conflictui      │ verified │ doi    │ MISSING │    - │
+│ shapiro2011crdt         │ verified │ oa     │ MISSING │    - │
+│ gentle2025egwalker      │ verified │ oa     │ MISSING │    - │
 └─────────────────────────┴──────────┴────────┴─────────┴──────┘
 Summary: 0 installed, 0 modified, 5 missing.
-BibTeX entries missing a reading note (1): bhat2024conflictui
+BibTeX entries missing a reading note (1): gentle2025egwalker
 
 $ refman install --root examples/demo --dry-run
-WOULD FETCH kim2025edgecache <- doi:10.1145/3600001.3600042
+WOULD FETCH almeida2015delta <- https://repositorio.inesctec.pt/server/api/core/bitstreams/7e87bf63-1250-409c-a416-7a29f70718ea/content
+WOULD FETCH almeida2024approaches <- https://arxiv.org/pdf/2310.18220
 WOULD FETCH kleppmann2019localfirst <- https://www.inkandswitch.com/local-first/static/local-first.pdf
-WOULD FETCH litt2020cambria <- doi:manual
-WOULD FETCH shapiro2011crdt <- doi:10.1007/978-3-642-24550-3_29
-WOULD FETCH bhat2024conflictui <- doi:10.1145/3610002.3610019
+WOULD FETCH shapiro2011crdt <- https://hal.inria.fr/hal-00932836/file/CRDTs_SSS-2011.pdf
+WOULD FETCH gentle2025egwalker <- https://dl.acm.org/doi/pdf/10.1145/3689031.3696076?download=true
 ```
 
 </details>
