@@ -1,0 +1,50 @@
+version: 2
+updates:
+  - package-ecosystem: 'github-actions'
+    directory: '/'
+    schedule:
+      interval: 'weekly'
+    commit-message:
+      prefix: 'ci(actions)'
+    labels:
+      - 'ci'
+
+  - package-ecosystem: 'uv'
+    directory: '/'
+    schedule:
+      interval: 'weekly'
+    open-pull-requests-limit: 5
+    cooldown:
+      default-days: 2
+    commit-message:
+      prefix: 'ci(deps)'
+    labels:
+      - 'security'
+      - 'dependencies'
+    groups:
+      dev-tools:
+        patterns:
+          - 'mypy'
+          - 'pip-audit'
+          - 'pre-commit'
+          - 'pytest'
+          - 'pytest-*'
+          - 'respx'
+          - 'ruff'
+        update-types:
+          - 'minor'
+          - 'patch'
+      runtime-patch:
+        update-types:
+          - 'patch'
+    ignore:
+      - dependency-name: 'httpx'
+        update-types:
+          ['version-update:semver-major', 'version-update:semver-minor']
+      - dependency-name: 'typer'
+        update-types:
+          ['version-update:semver-major', 'version-update:semver-minor']
+      - dependency-name: 'rich'
+        update-types: ['version-update:semver-major']
+      - dependency-name: 'pyinstaller'
+        update-types: ['version-update:semver-major']
