@@ -43,7 +43,9 @@ class DownloadResult:
 def build_http_client(email: str, timeout: float = 25.0) -> httpx.Client:
     """Create a polite httpx client with redirects enabled."""
     headers = {
-        "User-Agent": f"refman/{__version__} (+https://github.com/FarrelAD/refman; mailto:{email})",
+        "User-Agent": (
+            f"refman/{__version__} (+https://github.com/LostDocument/refman; mailto:{email})"
+        ),
         "Accept": "application/pdf,application/json,text/html;q=0.9,*/*;q=0.8",
     }
     return httpx.Client(headers=headers, follow_redirects=True, timeout=timeout)

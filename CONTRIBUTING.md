@@ -7,7 +7,7 @@ Contributions, bug reports, and feature ideas are welcome!
 1. Install [`uv`](https://docs.astral.sh/uv/).
 2. Clone the repository and sync dev dependencies:
    ```bash
-   git clone https://github.com/FarrelAD/refman
+   git clone https://github.com/LostDocument/refman
    cd refman
    uv sync --dev
    ```
