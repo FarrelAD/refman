@@ -4,7 +4,7 @@ Contributions, bug reports, and feature ideas are welcome!
 
 ## Development Setup
 
-1. Install [`uv`](https://docs.astral.sh/uv/).
+1. Install [`uv`](https://docs.astral.sh/uv/) (the repo pins Python `3.14` via `.python-version` and supports `>=3.12`).
 2. Clone the repository and sync dev dependencies:
    ```bash
    git clone https://github.com/reftools/refman
@@ -19,7 +19,7 @@ Contributions, bug reports, and feature ideas are welcome!
    ```bash
    uv run ruff check .
    uv run ruff format --check .
-   uv run mypy src tests
+   uv run mypy src tests scripts
    uv run pytest -v
    uv run pip-audit
    ```

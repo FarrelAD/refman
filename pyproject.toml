@@ -4,9 +4,9 @@ version = "0.2.1"
 description = "Package-manager-style lockfile and installer for git-ignored academic PDF references"
 readme = "README.md"
 license = { text = "MIT" }
-requires-python = ">=3.11"
+requires-python = ">=3.12"
 authors = [
-    { name = "Farrel Augusta Dinata", email = "farrel.apeiron@gmail.com" },
+    { name = "reftools" },
 ]
 keywords = ["academic", "bibtex", "references", "pdf", "lockfile", "research", "open-access", "cli"]
 classifiers = [
@@ -16,9 +16,9 @@ classifiers = [
     "Intended Audience :: Education",
     "License :: OSI Approved :: MIT License",
     "Programming Language :: Python :: 3",
-    "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
     "Topic :: Scientific/Engineering",
     "Topic :: Text Processing :: Markup :: LaTeX",
 ]
@@ -75,7 +75,7 @@ exclude_also = [
 
 [tool.ruff]
 line-length = 100
-target-version = "py311"
+target-version = "py312"
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B", "SIM", "PT", "RUF", "S"]
@@ -84,7 +84,7 @@ select = ["E", "F", "I", "UP", "B", "SIM", "PT", "RUF", "S"]
 "tests/*" = ["S101"]
 
 [tool.mypy]
-python_version = "3.11"
+python_version = "3.12"
 strict = true
 warn_unreachable = true
 pretty = true
