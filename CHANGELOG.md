@@ -4,6 +4,12 @@ All notable changes to `refman` are documented in this file.
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.2.1] - 2026-12-15
+
+### Fixed
+- **Publisher WAF `HTTP 403` on OA PDFs**: Send standard browser headers (`BROWSER_HEADERS`) for publisher landing pages (`resolve_ojs_meta`) and PDF downloads (`download_file`), while preserving the polite `refman/<version> (mailto:...)` `User-Agent` for scholarly metadata APIs (Unpaywall, OpenAlex, Europe PMC).
+- **Multi-Candidate OA Fallback**: Added `resolve_oa_pdf_candidates` and updated `refman install` to try all deduplicated OA URLs across `unpaywall`, `openalex`, `europepmc`, and `ojs_meta` when an upstream URL fails.
+
 ## [0.2.0] - 2026-12-08
 
 ### Added
