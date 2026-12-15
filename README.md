@@ -98,7 +98,7 @@ You can also download the `.zip` / `.tar.gz` archive directly from [GitHub Relea
 
 ```bash
 # Install globally with uv (latest release tag or main branch)
-uv tool install git+https://github.com/reftools/refman@v0.2.0
+uv tool install git+https://github.com/reftools/refman@v0.2.1
 uv tool install git+https://github.com/reftools/refman
 
 # Or run without installing (uvx)
