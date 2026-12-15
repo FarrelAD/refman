@@ -15,6 +15,15 @@ from refman import __version__
 PDF_MAGIC = b"%PDF-"
 META_TAG_RE = re.compile(r"<meta\s+[^>]*>", re.IGNORECASE)
 ATTR_RE = re.compile(r'([a-zA-Z0-9_:-]+)\s*=\s*["\']([^"\']*)["\']')
+BROWSER_HEADERS = {
+    "User-Agent": (
+        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+        "AppleWebKit/537.36 (KHTML, like Gecko) "
+        "Chrome/131.0.0.0 Safari/537.36"
+    ),
+    "Accept": "application/pdf,text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+    "Accept-Language": "en-US,en;q=0.9",
+}
 
 
 @dataclass
@@ -40,28 +49,39 @@ def build_http_client(email: str, timeout: float = 25.0) -> httpx.Client:
     return httpx.Client(headers=headers, follow_redirects=True, timeout=timeout)
 
 
-def resolve_unpaywall(client: httpx.Client, doi: str, email: str) -> ResolveResult:
+def _unpaywall_pdf_urls(client: httpx.Client, doi: str, email: str) -> tuple[list[str], str | None]:
     url = f"https://api.unpaywall.org/v2/{quote(doi, safe='/')}?email={quote(email)}"
     try:
         resp = client.get(url)
         if resp.status_code != 200:
-            return ResolveResult(None, "unpaywall", f"HTTP {resp.status_code}")
+            return [], f"HTTP {resp.status_code}"
         data = resp.json()
     except Exception as exc:
-        return ResolveResult(None, "unpaywall", str(exc))
+        return [], str(exc)
 
+    urls: list[str] = []
     best = data.get("best_oa_location") or {}
     if best.get("url_for_pdf"):
-        return ResolveResult(best["url_for_pdf"], "unpaywall")
+        urls.append(best["url_for_pdf"])
 
     for loc in data.get("oa_locations") or []:
-        if loc.get("url_for_pdf"):
-            return ResolveResult(loc["url_for_pdf"], "unpaywall")
+        pdf_url = loc.get("url_for_pdf")
+        if pdf_url and pdf_url not in urls:
+            urls.append(pdf_url)
 
-    return ResolveResult(None, "unpaywall", "no OA PDF found")
+    if not urls:
+        return [], "no OA PDF found"
+    return urls, None
 
 
-def resolve_openalex(client: httpx.Client, doi: str, email: str) -> ResolveResult:
+def resolve_unpaywall(client: httpx.Client, doi: str, email: str) -> ResolveResult:
+    urls, err = _unpaywall_pdf_urls(client, doi, email)
+    if urls:
+        return ResolveResult(urls[0], "unpaywall")
+    return ResolveResult(None, "unpaywall", err)
+
+
+def _openalex_pdf_urls(client: httpx.Client, doi: str, email: str) -> tuple[list[str], str | None]:
     url = (
         f"https://api.openalex.org/works/https://doi.org/{quote(doi, safe='/')}"
         f"?mailto={quote(email)}"
@@ -69,26 +89,38 @@ def resolve_openalex(client: httpx.Client, doi: str, email: str) -> ResolveResul
     try:
         resp = client.get(url)
         if resp.status_code != 200:
-            return ResolveResult(None, "openalex", f"HTTP {resp.status_code}")
+            return [], f"HTTP {resp.status_code}"
         data = resp.json()
     except Exception as exc:
-        return ResolveResult(None, "openalex", str(exc))
+        return [], str(exc)
 
+    urls: list[str] = []
     for key in ("best_oa_location", "primary_location"):
         loc = data.get(key) or {}
-        if loc.get("pdf_url"):
-            return ResolveResult(loc["pdf_url"], "openalex")
+        pdf_url = loc.get("pdf_url")
+        if pdf_url and pdf_url not in urls:
+            urls.append(pdf_url)
 
     for loc in data.get("locations") or []:
-        if loc.get("pdf_url"):
-            return ResolveResult(loc["pdf_url"], "openalex")
+        pdf_url = loc.get("pdf_url")
+        if pdf_url and pdf_url not in urls:
+            urls.append(pdf_url)
 
     oa = data.get("open_access") or {}
     oa_url = oa.get("oa_url")
-    if oa_url and oa_url.lower().endswith(".pdf"):
-        return ResolveResult(oa_url, "openalex")
+    if oa_url and oa_url.lower().endswith(".pdf") and oa_url not in urls:
+        urls.append(oa_url)
 
-    return ResolveResult(None, "openalex", "no OA PDF found")
+    if not urls:
+        return [], "no OA PDF found"
+    return urls, None
+
+
+def resolve_openalex(client: httpx.Client, doi: str, email: str) -> ResolveResult:
+    urls, err = _openalex_pdf_urls(client, doi, email)
+    if urls:
+        return ResolveResult(urls[0], "openalex")
+    return ResolveResult(None, "openalex", err)
 
 
 def resolve_europepmc(client: httpx.Client, doi: str) -> ResolveResult:
@@ -127,7 +159,7 @@ def resolve_ojs_meta(client: httpx.Client, doi: str) -> ResolveResult:
     """Resolve direct PDF URL from <meta name="citation_pdf_url"> on the DOI landing page."""
     landing = f"https://doi.org/{doi}"
     try:
-        resp = client.get(landing)
+        resp = client.get(landing, headers=BROWSER_HEADERS)
         if resp.status_code != 200:
             return ResolveResult(None, "ojs_meta", f"HTTP {resp.status_code}")
         content_type = resp.headers.get("content-type", "").lower()
@@ -143,16 +175,40 @@ def resolve_ojs_meta(client: httpx.Client, doi: str) -> ResolveResult:
         return ResolveResult(None, "ojs_meta", str(exc))
 
 
+def resolve_oa_pdf_candidates(client: httpx.Client, doi: str, email: str) -> list[ResolveResult]:
+    """Collect deduplicated legal OA PDF URL candidates across providers in priority order."""
+    candidates: list[ResolveResult] = []
+    seen_urls: set[str] = set()
+
+    def _add(url: str, provider: str) -> None:
+        if url not in seen_urls:
+            seen_urls.add(url)
+            candidates.append(ResolveResult(url, provider))
+
+    unpaywall_urls, _ = _unpaywall_pdf_urls(client, doi, email)
+    for u in unpaywall_urls:
+        _add(u, "unpaywall")
+
+    openalex_urls, _ = _openalex_pdf_urls(client, doi, email)
+    for u in openalex_urls:
+        _add(u, "openalex")
+
+    epmc_res = resolve_europepmc(client, doi)
+    if epmc_res.url:
+        _add(epmc_res.url, "europepmc")
+
+    ojs_res = resolve_ojs_meta(client, doi)
+    if ojs_res.url:
+        _add(ojs_res.url, "ojs_meta")
+
+    return candidates
+
+
 def resolve_oa_pdf_url(client: httpx.Client, doi: str, email: str) -> ResolveResult:
     """Try legal Open Access providers in order to locate a direct PDF URL."""
-    for res in (
-        resolve_unpaywall(client, doi, email),
-        resolve_openalex(client, doi, email),
-        resolve_europepmc(client, doi),
-        resolve_ojs_meta(client, doi),
-    ):
-        if res.url:
-            return res
+    candidates = resolve_oa_pdf_candidates(client, doi, email)
+    if candidates:
+        return candidates[0]
     return ResolveResult(None, None, "no legal OA PDF URL found")
 
 
@@ -167,7 +223,7 @@ def download_file(
     part_path = dest_path.with_name(dest_path.name + ".part")
 
     try:
-        with client.stream("GET", url) as resp:
+        with client.stream("GET", url, headers=BROWSER_HEADERS) as resp:
             if resp.status_code != 200:
                 return DownloadResult(False, 0, f"HTTP {resp.status_code}")
 

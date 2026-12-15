@@ -24,7 +24,12 @@ from refman.parsers import (
     parse_notes_dir,
     parse_search_protocol,
 )
-from refman.resolvers import build_http_client, download_file, resolve_oa_pdf_url
+from refman.resolvers import (
+    build_http_client,
+    download_file,
+    resolve_oa_pdf_candidates,
+    resolve_oa_pdf_url,
+)
 from refman.schema import (
     LockEntry,
     Lockfile,
@@ -625,18 +630,25 @@ def install(
                     last_err = f"{label}: {res.error}"
 
                 if not success and entry.doi:
-                    resolved = resolve_oa_pdf_url(client, entry.doi, config.email)
-                    if resolved.url and resolved.url not in {u for _, u in candidate_urls}:
+                    seen_urls = {u for _, u in candidate_urls}
+                    candidates = [
+                        c
+                        for c in resolve_oa_pdf_candidates(client, entry.doi, config.email)
+                        if c.url and c.url not in seen_urls
+                    ]
+                    if not candidates and not candidate_urls:
+                        last_err = "no legal OA PDF URL found"
+                    for resolved in candidates:
+                        if not resolved.url:
+                            continue
                         res = download_file(
                             client, resolved.url, target_path, expect_pdf=expect_pdf
                         )
                         if res.ok:
                             success = True
                             last_err = f"oa-live:{resolved.provider}"
-                        else:
-                            last_err = f"{resolved.provider}: {res.error}"
-                    elif resolved.error:
-                        last_err = resolved.error
+                            break
+                        last_err = f"{resolved.provider}: {res.error}"
 
                 if success and strict_hash and entry.sha256:
                     actual_hash = compute_sha256(target_path)
