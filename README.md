@@ -2,8 +2,8 @@
 
 <img src="assets/refman-mascot.png" alt="Refman mascot: a friendly snake holding a research paper" width="220">
 
-[![CI](https://github.com/LostDocument/refman/actions/workflows/ci.yml/badge.svg)](https://github.com/LostDocument/refman/actions/workflows/ci.yml)
-[![Release](https://img.shields.io/github/v/release/LostDocument/refman)](https://github.com/LostDocument/refman/releases)
+[![CI](https://github.com/reftools/refman/actions/workflows/ci.yml/badge.svg)](https://github.com/reftools/refman/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/reftools/refman)](https://github.com/reftools/refman/releases)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 > **`npm install` / `uv sync` for academic PDFs** — keep your thesis or research Git repository lightweight while making your offline reference library 100% reproducible across machines.
@@ -76,21 +76,21 @@ WOULD FETCH gentle2025egwalker <- https://dl.acm.org/doi/pdf/10.1145/3689031.369
 
 ### Standalone Binary (No Python, `uv`, or `git` required)
 
-Prebuilt standalone executables are published on [GitHub Releases](https://github.com/LostDocument/refman/releases) for Windows (`x86_64`), macOS (`arm64` & `x86_64`), and Linux (`x86_64`), verified against `SHA256SUMS.txt`.
+Prebuilt standalone executables are published on [GitHub Releases](https://github.com/reftools/refman/releases) for Windows (`x86_64`), macOS (`arm64` & `x86_64`), and Linux (`x86_64`), verified against `SHA256SUMS.txt`.
 
 **Windows (PowerShell):**
 
 ```powershell
-irm https://github.com/LostDocument/refman/releases/latest/download/install.ps1 | iex
+irm https://github.com/reftools/refman/releases/latest/download/install.ps1 | iex
 ```
 
 **macOS & Linux:**
 
 ```bash
-curl -LsSf https://github.com/LostDocument/refman/releases/latest/download/install.sh | sh
+curl -LsSf https://github.com/reftools/refman/releases/latest/download/install.sh | sh
 ```
 
-You can also download the `.zip` / `.tar.gz` archive directly from [GitHub Releases](https://github.com/LostDocument/refman/releases) and place `refman` (`refman.exe`) on your `PATH`.
+You can also download the `.zip` / `.tar.gz` archive directly from [GitHub Releases](https://github.com/reftools/refman/releases) and place `refman` (`refman.exe`) on your `PATH`.
 
 > **Note:** Standalone binaries are currently unsigned. On Windows SmartScreen, choose *More info -> Run anyway*; on macOS Gatekeeper, run `xattr -d com.apple.quarantine "$(which refman)"` if prompted.
 
@@ -98,14 +98,14 @@ You can also download the `.zip` / `.tar.gz` archive directly from [GitHub Relea
 
 ```bash
 # Install globally with uv (latest release tag or main branch)
-uv tool install git+https://github.com/LostDocument/refman@v0.2.0
-uv tool install git+https://github.com/LostDocument/refman
+uv tool install git+https://github.com/reftools/refman@v0.2.0
+uv tool install git+https://github.com/reftools/refman
 
 # Or run without installing (uvx)
-uvx --from git+https://github.com/LostDocument/refman refman --help
+uvx --from git+https://github.com/reftools/refman refman --help
 
 # Or install with pip
-pip install git+https://github.com/LostDocument/refman
+pip install git+https://github.com/reftools/refman
 ```
 
 ---
@@ -217,14 +217,14 @@ refman set-url mycitekey2026 "https://example.org/path/to/paper.pdf"
 
 ## Companion Tool
 
-Looking to visualize how your collected papers connect to research gaps, questions, and objectives? Check out **[`refgraph`](https://github.com/LostDocument/refgraph)** — it automatically inherits `refman.toml`, `references.lock.json`, and your reading notes to generate an interactive offline alignment graph, paper similarity network, and orphan-reference dashboard.
+Looking to visualize how your collected papers connect to research gaps, questions, and objectives? Check out **[`refgraph`](https://github.com/reftools/refgraph)** — it automatically inherits `refman.toml`, `references.lock.json`, and your reading notes to generate an interactive offline alignment graph, paper similarity network, and orphan-reference dashboard.
 
 ---
 
 ## Development
 
 ```bash
-git clone https://github.com/LostDocument/refman
+git clone https://github.com/reftools/refman
 cd refman
 uv sync --dev
 uv run ruff check .

@@ -29,9 +29,9 @@ dependencies = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/LostDocument/refman"
-Repository = "https://github.com/LostDocument/refman"
-Issues = "https://github.com/LostDocument/refman/issues"
+Homepage = "https://github.com/reftools/refman"
+Repository = "https://github.com/reftools/refman"
+Issues = "https://github.com/reftools/refman/issues"
 
 [project.scripts]
 refman = "refman.cli:app"

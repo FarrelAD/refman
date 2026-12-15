@@ -1,13 +1,13 @@
 # Standalone installer for refman (Windows x86_64).
 # Usage:
-#   irm https://github.com/LostDocument/refman/releases/latest/download/install.ps1 | iex
+#   irm https://github.com/reftools/refman/releases/latest/download/install.ps1 | iex
 # Optional env vars:
 #   $env:REFMAN_VERSION      Release tag (e.g. v0.2.0) or "latest" (default: latest)
 #   $env:REFMAN_INSTALL_DIR  Destination directory (default: $env:LOCALAPPDATA\refman\bin)
 
 $ErrorActionPreference = "Stop"
 
-$Repo = "LostDocument/refman"
+$Repo = "reftools/refman"
 $Version = if ($env:REFMAN_VERSION) { $env:REFMAN_VERSION } else { "latest" }
 $InstallDir = if ($env:REFMAN_INSTALL_DIR) {
     $env:REFMAN_INSTALL_DIR

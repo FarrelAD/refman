@@ -1,14 +1,14 @@
 #!/bin/sh
 # Standalone installer for refman (macOS & Linux).
 # Usage:
-#   curl -LsSf https://github.com/LostDocument/refman/releases/latest/download/install.sh | sh
+#   curl -LsSf https://github.com/reftools/refman/releases/latest/download/install.sh | sh
 # Optional env vars:
 #   REFMAN_VERSION      Release tag (e.g. v0.2.0) or "latest" (default: latest)
 #   REFMAN_INSTALL_DIR  Destination bin directory (default: $HOME/.local/bin)
 
 set -eu
 
-REPO="LostDocument/refman"
+REPO="reftools/refman"
 VERSION="${REFMAN_VERSION:-latest}"
 INSTALL_DIR="${REFMAN_INSTALL_DIR:-$HOME/.local/bin}"
 
