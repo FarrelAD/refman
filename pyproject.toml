@@ -38,7 +38,7 @@ refman = "refman.cli:app"
 
 [dependency-groups]
 dev = [
-    "mypy>=1.14.0",
+    "mypy>=2.5.0",
     "pip-audit>=2.7.0",
     "pre-commit>=4.0.0",
     "pytest>=8.0.0",
